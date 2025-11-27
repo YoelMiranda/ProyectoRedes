@@ -1,30 +1,26 @@
 <template>
-  <q-page padding class="page-bg flex flex-center">
-
-    <div class="column items-center q-my-xl" style="width: 100%;">
-
-      <div class="text-h2 text-weight-bold text-white q-mb-sm animated-fade-in">
+  <q-page class="flex flex-center bg-transparent">
+    <div class="column items-center q-my-xl" style="width: 100%">
+      <div class="text-h2 text-weight-bold text-white q-mb-sm animated-fade-in text-shadow">
         Bienvenido al Gestor de Redes IP
       </div>
 
-      <div class="text-subtitle1 text-white text-center q-mb-xl animated-fade-in delay-1">
+      <div
+        class="text-subtitle1 text-white text-center q-mb-xl animated-fade-in delay-1 text-shadow"
+      >
         Herramientas avanzadas para análisis, cálculo y transformación de direcciones IP.
       </div>
 
       <div class="glass-card animated-fade-in delay-2">
         <div class="column items-center q-pa-lg q-pa-md-xl">
+          <q-icon name="hub" size="80px" color="cyan-4" class="floating-icon q-mb-lg" />
 
-          <q-icon name="public" size="80px" color="white" class="floating-icon q-mb-lg" />
-
-          <div class="text-h5 text-bold text-white q-mb-md">
-            ¿Qué deseas hacer hoy?
-          </div>
+          <div class="text-h5 text-bold text-white q-mb-md">¿Qué deseas hacer hoy?</div>
 
           <div class="row q-col-gutter-lg justify-center full-width">
-
             <div class="col-12 col-md-4" @click="$router.push('/transformacion')">
-              <div class="option-card option-card-hover">
-                <q-icon name="sync_alt" size="55px" color="green-4" class="q-mb-md floating-icon" />
+              <div class="option-card">
+                <q-icon name="sync_alt" size="55px" color="green-4" class="q-mb-md" />
                 <div class="text-white text-subtitle1 text-bold q-mb-sm">Transformación</div>
                 <div class="button-wrapper">
                   <q-btn
@@ -40,8 +36,8 @@
             </div>
 
             <div class="col-12 col-md-4" @click="$router.push('/calculadora-basica')">
-              <div class="option-card option-card-hover">
-                <q-icon name="calculate" size="55px" color="blue-4" class="q-mb-md floating-icon" />
+              <div class="option-card">
+                <q-icon name="calculate" size="55px" color="blue-4" class="q-mb-md" />
                 <div class="text-white text-subtitle1 text-bold q-mb-sm">Calculadora</div>
                 <div class="button-wrapper">
                   <q-btn
@@ -57,8 +53,13 @@
             </div>
 
             <div class="col-12 col-md-4" @click="$router.push('/calculadora-avanzada')">
-              <div class="option-card option-card-hover">
-                <q-icon name="tune" size="55px" color="purple-4" class="q-mb-md floating-icon" />
+              <div class="option-card">
+                <q-icon
+                  name="settings_input_component"
+                  size="55px"
+                  color="purple-4"
+                  class="q-mb-md"
+                />
                 <div class="text-white text-subtitle1 text-bold q-mb-sm">Calculadora</div>
                 <div class="button-wrapper">
                   <q-btn
@@ -72,58 +73,47 @@
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
       </div>
-
     </div>
-
   </q-page>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'; // Importar useRouter para la navegación
-const $router = useRouter(); // Inicializar el router
+import { useRouter } from 'vue-router'
+const $router = useRouter()
 </script>
 
 <style scoped>
+/* 🌑 Eliminé el .page-bg viejo. Ahora confiamos en el MainLayout */
 
-/* 🌈 Fondo degradado animado */
-.page-bg {
-  background: linear-gradient(135deg, #0F2027, #203A43, #2C5364);
-  background-size: 300% 300%;
-  animation: gradientShift 12s ease infinite;
-  min-height: 100vh;
+/* Sombra para el texto (Mejora lectura sobre partículas) */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* 🧊 Efecto glassmorphism */
+/* 🧊 Efecto glassmorphism TECH (Más oscuro) */
 .glass-card {
   width: 95%;
   max-width: 750px;
   border-radius: 25px;
-  backdrop-filter: blur(18px);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  /* Fondo negro semitransparente en lugar de blanco */
+  background: rgba(13, 22, 40, 0.6);
+  backdrop-filter: blur(10px);
+  /* Borde sutil cian para efecto neón */
+  border: 1px solid rgba(0, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* 🔮 Tarjetas de opciones */
 .option-card {
-  /* Se eliminaron los estilos de cursor y transición de la tarjeta padre */
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 18px;
   padding: 22px;
   text-align: center;
-  border: 1px solid rgba(255,255,255,0.15);
-  height: 100%; /* Asegura que todas las tarjetas tengan la misma altura */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -133,44 +123,53 @@ const $router = useRouter(); // Inicializar el router
 }
 
 .option-card:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow: 0px 10px 35px rgba(0, 0, 0, 0.35);
+  transform: translateY(-5px);
+  /* Resplandor al pasar el mouse */
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  border-color: rgba(0, 255, 255, 0.3);
 }
 
-/* ⚙️ CONTENEDOR DEL BOTÓN Y BOTÓN REGULAR */
+/* ⚙️ Botones */
 .button-wrapper {
-  /* Contenedor para centrar el botón y limitar su tamaño */
   width: 100%;
   display: flex;
   justify-content: center;
 }
 
 .btn-regular-width {
-  /* Clase para reducir el ancho del botón */
-  width: 150px; 
-  /* Puedes ajustar este valor (ej: 140px, 60%) si es necesario */
+  width: 100%;
 }
 
-/* 🌬 Iconos flotantes suaves */
+/* 🌬 Icono flotante principal */
 .floating-icon {
-  animation: float 3s ease-in-out infinite;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5)); /* Brillo neon */
 }
 
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-  100% { transform: translateY(0px); }
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 /* ✨ Animaciones de entrada */
 .animated-fade-in {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(20px);
   animation: fadeInUp 0.8s ease forwards;
 }
 
-.delay-1 { animation-delay: 0.3s; }
-.delay-2 { animation-delay: 0.6s; }
+.delay-1 {
+  animation-delay: 0.2s;
+}
+.delay-2 {
+  animation-delay: 0.4s;
+}
 
 @keyframes fadeInUp {
   to {

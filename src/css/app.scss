@@ -1,1 +1,21 @@
-// app global css in SCSS form
+/* 1. OBLIGAMOS AL FONDO A SER AZUL OSCURO */
+/* Esto pinta el "suelo" de la página del mismo color que configuramos las partículas */
+body,
+html,
+#q-app {
+  background-color: #0b1426 !important;
+}
+
+/* 2. HACEMOS TRANSPARENTE EL LAYOUT */
+/* Esto es como quitarle el piso al edificio para ver el suelo de abajo */
+.q-layout,
+.q-page,
+.q-page-container {
+  background: transparent !important;
+}
+
+/* 3. ARREGLO DE FUENTES (Opcional pero recomendado) */
+body {
+  color: #ffffff; /* Todo el texto base será blanco */
+  overflow-x: hidden; /* Evita barras de desplazamiento laterales raras */
+}
