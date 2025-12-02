@@ -1,42 +1,52 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <vue-particles id="tsparticles" :options="particlesOptions" class="particles-bg" />
+    <div class="particles-container">
+      <vue-particles id="tsparticles" :options="particlesOptions" />
+    </div>
 
-    <q-header elevated> </q-header>
-
-    <q-page-container class="my-content">
+    <q-page-container class="content-layer">
       <router-view />
     </q-page-container>
   </q-layout>
 </template>
 
 <script setup>
-// 2. IMPORTAMOS LA CONFIGURACIÓN
 import { particlesOptions } from 'src/config/particlesOptions.js'
 </script>
 
-<style lang="scss">
-/* El fondo debe ocupar toda la pantalla y estar atrás (z-index 0) */
-.particles-bg {
+<style>
+/* === ESTILOS DEL LAYOUT === */
+
+/* 1. El contenedor de partículas se pega al fondo */
+.particles-container {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
-  z-index: 0;
+  height: 100vh;
+  z-index: 0; /* Piso bajo */
+  overflow: hidden;
 }
 
-/* El contenido (tus botones y textos) debe estar enfrente (z-index 1) */
-.q-header,
-.q-footer,
-.my-content {
+/* 2. El contenido (botones, textos) va encima */
+.content-layer {
   position: relative;
-  z-index: 1;
+  z-index: 2; /* Piso alto */
+
+  /* TRUCO DE MAGIA: */
+  /* "pointer-events: none" hace que los clics atraviesen las partes vacías del layout */
+  pointer-events: none;
 }
 
-/* Un pequeño truco para que el fondo del layout sea transparente
-   y deje ver las partículas */
-.q-layout {
+/* 3. PERO... reactivamos el clic para los botones y tarjetas */
+/* El selector "> *" significa "todos los hijos directos" */
+.content-layer > * {
+  pointer-events: auto;
+}
+
+/* 4. Aseguramos que el layout no tenga fondo blanco por defecto */
+.q-layout,
+.q-page-container {
   background: transparent !important;
 }
 </style>

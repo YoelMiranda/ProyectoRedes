@@ -1,79 +1,57 @@
 export const particlesOptions = {
-  fullScreen: {
-    enable: false, // Importante: dejar en false para que respete el layout de Quasar
-    zIndex: 0,
-  },
+  fullScreen: { enable: false, zIndex: 0 },
   background: {
-    color: {
-      value: '#0b1426', // Tu azul oscuro
-    },
+    color: { value: '#0b1426' },
   },
   fpsLimit: 120,
   interactivity: {
     events: {
       onHover: {
         enable: true,
-        mode: ['grab', 'attract'],
+        mode: 'grab',
+      },
+      // === AQUÍ ESTÁ EL CAMBIO ===
+      onClick: {
+        enable: true,
+        mode: 'push', // Al hacer clic, CREA estrellas (es lo más visible que hay)
       },
       resize: true,
     },
     modes: {
-      // Configuración del "Agarrar" (Luces fuertes)
       grab: {
         distance: 200,
-        links: {
-          opacity: 1, // Se ponen blancas brillantes
-          color: '#ffffff',
-        },
+        links: { opacity: 1, color: '#ffffff' },
       },
-      // Configuración del "Atraer" (El efecto imán)
-      attract: {
-        distance: 250, // Radio de acción del imán (cuán lejos te detectan)
-        duration: 0.4,
-        easing: 'ease-out-quad',
-        factor: 5, // Fuerza del imán (si es muy fuerte, bájalo a 3 o 2)
-        maxSpeed: 50,
-        speed: 1,
+      // Configuración de la explosión al hacer clic
+      push: {
+        quantity: 6, // Crea 6 estrellas nuevas de golpe
       },
     },
   },
   particles: {
-    color: {
-      value: '#ffffff',
-    },
+    color: { value: '#ffffff' },
     links: {
       color: '#ffffff',
-      distance: 160, // Distancia de conexión un poco más larga para "constelaciones"
+      distance: 150,
       enable: true,
-      opacity: 0.35, // Opacidad base visible siempre
+      opacity: 0.4,
       width: 1,
     },
     move: {
       direction: 'none',
       enable: true,
-      outModes: {
-        default: 'bounce',
-      },
+      outModes: 'bounce',
       random: false,
-      speed: 1, // Velocidad base relajada
+      speed: 1,
       straight: false,
     },
     number: {
-      density: {
-        enable: true,
-        area: 800,
-      },
-      value: 130, // Buena cantidad de estrellas para cubrir la pantalla
+      density: { enable: true, area: 800 },
+      value: 120,
     },
-    opacity: {
-      value: 0.6, // Puntos base bien visibles
-    },
-    shape: {
-      type: 'circle',
-    },
-    size: {
-      value: { min: 1, max: 3 },
-    },
+    opacity: { value: 0.6 },
+    shape: { type: 'circle' },
+    size: { value: { min: 1, max: 3 } },
   },
   detectRetina: true,
 }
