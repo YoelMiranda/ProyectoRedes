@@ -168,7 +168,7 @@ const $router = useRouter()
   flex-direction: column;
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
 }
 
 .glass-option-card:hover {

@@ -253,17 +253,17 @@ function resetAll() {
   max-width: 900px;
   background: rgba(13, 22, 40, 0.85);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(41, 121, 255, 0.2);
+  border: 1px solid rgba(41, 121, 255, 0.5);
   border-radius: 20px;
   padding: 40px;
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
   position: relative;
 }
 
 /* === INPUTS === */
 .neon-input :deep(.q-field__control) {
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   transition: all 0.3s ease;
 }
 .neon-input:hover :deep(.q-field__control) {
